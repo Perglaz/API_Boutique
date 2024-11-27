@@ -1,6 +1,6 @@
 public class Client {
-    int id {get;set;}
-    string nom {get;set;} =null!;
-    string prenom {get;set;}=null!;
-    string adresse {get;set;}=null!;
+    public int Id {get;set;}
+    public string Nom {get;set;} =null!;
+    public string Prenom {get;set;}=null!;
+    public string Adresse {get;set;}=null!;
 }
