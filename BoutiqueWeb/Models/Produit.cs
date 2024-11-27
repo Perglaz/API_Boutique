@@ -1,9 +1,9 @@
-class Produit
+public class Produit
 {
-    int Id {get;set;}
-    string Nom {get;set;} =null!; 
-    double Prix {get;set;}
-    TypeProduit Type {get;set;} // mobilier, bureautique ou électronique
+    public int Id {get;set;}
+    public string Nom {get;set;} =null!; 
+    public double Prix {get;set;}
+    public TypeProduit Type {get;set;} // mobilier, bureautique ou électronique
 
 
 }
