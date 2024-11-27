@@ -15,9 +15,9 @@ public static class SeedData
         // Add clients
         Client nicolas = new()
         {
-            Nom = "lesp", // Attention aux commandes, ne pas vexer
+            Nom = "Lespiaucq", // Attention aux commandes, ne pas vexer
             Prenom = "Nicolas",
-            Adresse = "109 Av. Roul, 33400 Talence",
+            Adresse = "109 Av. Roul, 33400 Talence", // ENSC
         };
         Client alonso = new()
         {
@@ -51,30 +51,30 @@ public static class SeedData
             Prix = Double.MaxValue,
             Type = TypeProduit.electronique
         };
-        Produit microeconomics = new()
+        Produit yearbook = new()
         {
-            Nom = "Microeconomics",
-            Prix = 3,
+            Nom = "Yearbook",
+            Prix = 12,
+            Type = TypeProduit.bureautique
+
+        };
+        Produit saturne = new() 
+        {
+            Nom = "Saturne",
+            Prix = 50,
             Type = TypeProduit.mobilier
 
         };
-        Produit macroeconmics = new()
+        Produit ibm = new()
         {
-            Nom = "Macroeconomics",
-            Prix = 3,
-            Type = TypeProduit.mobilier
-
-        };
-        Produit calculus = new()
-        {
-            Nom = "Calculus",
-            Prix = 4,
-            Type = TypeProduit.mobilier
+            Nom = "IBM",
+            Prix = 212 000 000  ,
+            Type = TypeProduit.electronique
 
         };
         context.Produits.AddRange(
             ana,
-            microeconomics,
+            yearbook,
             macroeconmics,
             calculus
         );
