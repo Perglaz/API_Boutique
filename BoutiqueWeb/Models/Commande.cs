@@ -1,8 +1,10 @@
 public class Commande {
     public int Id {get;set;}
-    public int Client_Id {get;set;}
-    public int Produit_Id {get;set;}
+    public Client Client {get;set;} = null!; 
+    public int ClientId {get;set;}
+    public List<Produit> Produits {get;set;} = null!;
+    public int[] ProduitsId {get;set;} = null!; 
     public int Quantite {get;set;}
-    public string Date {get;set;}= null!; //modifier en datetime si besoin!!!
-    //date format : “YYYY-MM-DD”
+    public DateTime Date {get;set;} // date format dans le DTO : “YYYY - MM - DD”
 }
+    
