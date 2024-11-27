@@ -1,0 +1,6 @@
+@BoutiqueWeb_HostAddress = http://localhost:5152
+
+GET {{BoutiqueWeb_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,1 +1,23 @@
-[![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/lXJn8EVV)
+
+# APIuniversity
+
+a faire au debut :
+
+CSHARPIER extension à installer pour le format
+
+si ef pas installé : 
+    dotnet tool install --global dotnet-ef --version 8.0.0 
+dotnet add package Microsoft.EntityFrameworkCore.Design
+dotnet add package Microsoft.EntityFrameworkCore.Sqlite
+cd
+Pour la doc de l'api : 
+    dotnet add package Swashbuckle.AspNetCore.Annotations
+
+Commandes pratiques : 
+
+les migrations : 
+dotnet ef migrations add <maMigration>
+dotnet ef database update
+
+gitignore : 
+dotnet new gitignore 
