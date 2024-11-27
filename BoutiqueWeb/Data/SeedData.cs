@@ -9,15 +9,15 @@ public static class SeedData
         // Look for existing content
         if (context.Clients.Any())
         {
-            return;   // DB already filled
+            return;   // BDD déjà remplie 
         }
 
         // Add clients
-        Client carson = new()
+        Client nicolas = new()
         {
-            Nom = "Alexander",
-            Prenom = "Carson",
-            Adresse = "",
+            Nom = "lesp", // Attention aux commandes, ne pas vexer
+            Prenom = "Nicolas",
+            Adresse = "109 Av. Roul, 33400 Talence",
         };
         Client alonso = new()
         {
@@ -38,18 +38,18 @@ public static class SeedData
             Adresse = "",
         };
         context.Clients.AddRange(
-            carson,
+            nicolas,
             alonso,
             anand,
             barzdukas
         );
 
         // Add produits
-        Produit chemistry = new()
+        Produit ana = new()
         {
-            Nom = "Chemistry",
-            Prix = 3,
-            Type = TypeProduit.mobilier
+            Nom = "Ana ♥",
+            Prix = Double.MaxValue,
+            Type = TypeProduit.electronique
         };
         Produit microeconomics = new()
         {
@@ -73,7 +73,7 @@ public static class SeedData
 
         };
         context.Produits.AddRange(
-            chemistry,
+            ana,
             microeconomics,
             macroeconmics,
             calculus
@@ -83,15 +83,15 @@ public static class SeedData
         context.Commandes.AddRange(
             new Commande
             {
-                Client = carson,
-                Produits = new List<Produit>{chemistry}, 
+                Client = nicolas,
+                Produit = ana, 
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
             {
-                Client = carson,
-                Produits = new List<Produit> { chemistry },
+                Client = nicolas,
+                Produit = ana ,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
 
@@ -99,7 +99,7 @@ public static class SeedData
             new Commande
             {
                 Client = alonso,
-                Produits = new List<Produit> { chemistry },
+                Produit = ana ,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
 
@@ -107,21 +107,21 @@ public static class SeedData
             new Commande
             {
                 Client = anand,
-                Produits = new List<Produit> { chemistry },
+                Produit = ana ,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
             {
                 Client = anand,
-                Produits = new List<Produit> { chemistry },
+                Produit = ana ,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
             {
                 Client = barzdukas,
-                Produits = new List<Produit> { chemistry },
+                Produit = ana,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             }
