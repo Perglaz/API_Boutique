@@ -1,7 +1,12 @@
 
-# APIuniversity
+# BoutiqueWeb
 
-a faire au debut :
+Présentation : 
+
+Ce projet sert à gérer le backend d'une boutique en ligne. 
+Les clients peuvent commander les produits en ligne 
+
+Commandes à faire au début :
 
 CSHARPIER extension à installer pour le format
 
@@ -21,3 +26,5 @@ dotnet ef database update
 
 gitignore : 
 dotnet new gitignore 
+
+UML : 
