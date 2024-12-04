@@ -18,9 +18,9 @@ public class ClientController : ControllerBase
 
     // GET: api/client
     [HttpGet]
-    [SwaggerOperation(Summary = "Get all clients", Description = "Returns all clients")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Clients found", typeof(Client))] // TODO tenter de mettre une liste ? 
-    [SwaggerResponse(StatusCodes.Status404NotFound, "Clients not found")]
+    [SwaggerOperation(Summary = "Récupérer tous les clients", Description = "Renvoie la liste de tous clients ")]
+    [SwaggerResponse(StatusCodes.Status200OK, "Client(s) trouvé(s)", typeof(Client))] // TODO tenter de mettre une liste ? 
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit(s) trouvé(s)")]
 
     public async Task<ActionResult<IEnumerable<ClientDTO>>> GetClients()
     {
@@ -31,10 +31,10 @@ public class ClientController : ControllerBase
 
     // GET: api/client/2
     [HttpGet("{id}")]
-    [SwaggerOperation(Summary = "Get a client by id", Description = "Returns a specific client targeted by its identifier")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Client found", typeof(Client))]
-    [SwaggerResponse(StatusCodes.Status404NotFound, "Client not found")]
-    public async Task<ActionResult<ClientDTO>> GetClient([SwaggerParameter("The unique identifier of the client", Required = true)] int id)
+    [SwaggerOperation(Summary = "Récupère un client par son id", Description = "Renvoie un client spécifique visé par son identifiant")]
+    [SwaggerResponse(StatusCodes.Status200OK, "Client trouvé", typeof(Client))]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de client trouvé")]
+    public async Task<ActionResult<ClientDTO>> GetClient([SwaggerParameter("L'identifiant unique du client", Required = true)] int id)
     {
         // Find a specific client 
         // SingleAsync() throws an exception if no client is found (which is possible, depending on id)
