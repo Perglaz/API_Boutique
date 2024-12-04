@@ -1,8 +1,13 @@
 using System.Text.Json.Serialization;
+SeedData.Init();
+
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
+// The aim of this is to add API controllers to the application
+builder.Services.AddControllers();
+
 // The aim of this is to add API controllers to the application
 builder.Services.AddControllers()
 // Prevent circular references when serializing objects to JSON
@@ -20,6 +25,12 @@ builder.Services.AddSwaggerGen();
 // This will allow the application to interact with the database
 builder.Services.AddDbContext<BoutiqueContext>();
 
+// enable annotations 
+builder.Services.AddSwaggerGen(c =>
+{
+    c.EnableAnnotations();
+});
+
 var app = builder.Build();
 
 // Configure the HTTP request pipeline.
@@ -28,6 +39,7 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
 
 app.UseHttpsRedirection();
 app.MapControllers();
