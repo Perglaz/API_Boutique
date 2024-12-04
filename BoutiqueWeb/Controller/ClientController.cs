@@ -19,7 +19,7 @@ public class ClientController : ControllerBase
     // GET: api/client
     [HttpGet]
     [SwaggerOperation(Summary = "Get all clients", Description = "Returns all clients")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Clients found", typeof(Client))]
+    [SwaggerResponse(StatusCodes.Status200OK, "Clients found", typeof(Client))] // TODO tenter de mettre une liste ? 
     [SwaggerResponse(StatusCodes.Status404NotFound, "Clients not found")]
 
     public async Task<ActionResult<IEnumerable<ClientDTO>>> GetClients()
@@ -52,7 +52,7 @@ public class ClientController : ControllerBase
     // POST: api/client
     [HttpPost]
     [SwaggerOperation(Summary = "Create a new client", Description = "Creates a new client ")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Client created", typeof(Client))]
+    [SwaggerResponse(StatusCodes.Status201Created, "Client created")]
     public async Task<ActionResult<Client>> PostClient(ClientDTO clientDTO)
     {
         Client client = new(clientDTO);
@@ -61,13 +61,13 @@ public class ClientController : ControllerBase
         await _context.SaveChangesAsync();
 
 
-        return CreatedAtAction(nameof(GetClient), new { id = client.Id }, new ClientDTO(client));
+        return CreatedAtAction(nameof(GetClient), new { id = client.Id }, new ClientDTO(client)); 
     }
 
     // PUT: api/client/2
     [HttpPut("{id}")]
     [SwaggerOperation(Summary = "Updates a client by id", Description = "Updates a specific client targeted by its identifier")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Client updated", typeof(Client))]
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Client updated")]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Client not found")]
     public async Task<ActionResult> PutClient([SwaggerParameter("The unique identifier of the client", Required = true)] int id, ClientDTO clientDTO)
     {   // In courseController, it's written "Task<IActionResult>" and not "Task<IActionResult<Course>>
@@ -98,7 +98,7 @@ public class ClientController : ControllerBase
     // DELETE: api/client/2
     [HttpDelete("{id}")]
     [SwaggerOperation(Summary = "Deletes a client by id", Description = "Deletes a specific client targeted by its identifier")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Client deleted", typeof(Client))]
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Client deleted")]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Client not found")]
     public async Task<ActionResult> DeleteClient([SwaggerParameter("The unique identifier of the client", Required = true)] int id)
     {
