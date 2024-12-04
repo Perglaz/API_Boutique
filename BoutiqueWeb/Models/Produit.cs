@@ -10,6 +10,6 @@ public class Produit
         Id = produitDTO.Id;
         Nom = produitDTO.Nom;
         Prix = produitDTO.Prix;
-        Type = produitDTO.Type;
+        Type = (TypeProduit) Enum.Parse(typeof(TypeProduit) ,produitDTO.Type ); //conversion string en enum pour exigence affichage
     }
 }
