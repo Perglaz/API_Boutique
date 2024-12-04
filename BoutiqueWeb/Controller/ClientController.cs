@@ -18,7 +18,7 @@ public class ClientController : ControllerBase
 
     // GET: api/client
     [HttpGet]
-    [SwaggerOperation(Summary = "Récupérer tous les clients", Description = "Renvoie la liste de tous clients ")]
+    [SwaggerOperation(Summary = "Récupère tous les clients", Description = "Renvoie la liste de tous clients ")]
     [SwaggerResponse(StatusCodes.Status200OK, "Client(s) trouvé(s)", typeof(Client))] // TODO tenter de mettre une liste ? 
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit(s) trouvé(s)")]
 
@@ -51,8 +51,8 @@ public class ClientController : ControllerBase
 
     // POST: api/client
     [HttpPost]
-    [SwaggerOperation(Summary = "Récupérer tous les clients", Description = "Renvoie la liste de tous clients ")]
-    [SwaggerResponse(StatusCodes.Status201Created, "Client created")]
+    [SwaggerOperation(Summary = "Créé un nouveau client", Description = "Créé un nouveau client ")]
+    [SwaggerResponse(StatusCodes.Status201Created, "Client créé")]
     public async Task<ActionResult<Client>> PostClient(ClientDTO clientDTO)
     {
         Client client = new(clientDTO);
@@ -66,10 +66,11 @@ public class ClientController : ControllerBase
 
     // PUT: api/client/2
     [HttpPut("{id}")]
-    [SwaggerOperation(Summary = "Updates a client by id", Description = "Updates a specific client targeted by its identifier")]
-    [SwaggerResponse(StatusCodes.Status204NoContent, "Client updated")]
-    [SwaggerResponse(StatusCodes.Status404NotFound, "Client not found")]
-    public async Task<ActionResult> PutClient([SwaggerParameter("The unique identifier of the client", Required = true)] int id, ClientDTO clientDTO)
+    [SwaggerOperation(Summary = "Mise à jour d'un client avec son id", Description = "Met à jour un client spécifique visé par son identifiant")]
+
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Client mis à jour")]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de client trouvé")]
+    public async Task<ActionResult> PutClient([SwaggerParameter("L'identifiant unique du client", Required = true)] int id, ClientDTO clientDTO)
     {   // In courseController, it's written "Task<IActionResult>" and not "Task<IActionResult<Course>>
         if (id != clientDTO.Id)
             return BadRequest();
@@ -97,10 +98,11 @@ public class ClientController : ControllerBase
 
     // DELETE: api/client/2
     [HttpDelete("{id}")]
-    [SwaggerOperation(Summary = "Deletes a client by id", Description = "Deletes a specific client targeted by its identifier")]
-    [SwaggerResponse(StatusCodes.Status204NoContent, "Client deleted")]
-    [SwaggerResponse(StatusCodes.Status404NotFound, "Client not found")]
-    public async Task<ActionResult> DeleteClient([SwaggerParameter("The unique identifier of the client", Required = true)] int id)
+    [SwaggerOperation(Summary = "Supprime un client avec son id", Description = "Supprime un client spécifique visé par son identifiant")]
+
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Client supprimé")]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de client trouvé")]
+    public async Task<ActionResult> DeleteClient([SwaggerParameter("L'identifiant unique du client", Required = true)] int id)
     {
         var client = await _context.Clients.FindAsync(id);
 
