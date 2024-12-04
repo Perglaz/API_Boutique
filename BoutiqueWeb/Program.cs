@@ -1,3 +1,6 @@
+using BoutiqueWeb.Data;
+SeedData.Init(); 
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.

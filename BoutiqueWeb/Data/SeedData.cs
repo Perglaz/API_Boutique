@@ -1,5 +1,5 @@
 
-namespace ApiUniversity.Data;
+namespace BoutiqueWeb.Data;
 
 public static class SeedData
 {
@@ -19,11 +19,11 @@ public static class SeedData
             Prenom = "Nicolas",
             Adresse = "109 Av. Roul, 33400 Talence", // ENSC
         };
-        Client alonso = new()
+        Client Lea = new()
         {
-            Nom = "Meredith",
-            Prenom = "Alonso",
-            Adresse = "",
+            Nom = "Jourdan",
+            Prenom = "Léa",
+            Adresse = "Disneyland Paris",
         };
         Client anand = new()
         {
@@ -39,7 +39,7 @@ public static class SeedData
         };
         context.Clients.AddRange(
             nicolas,
-            alonso,
+            Lea,
             anand,
             barzdukas
         );
@@ -48,7 +48,7 @@ public static class SeedData
         Produit ana = new()
         {
             Nom = "Ana ♥",
-            Prix = Double.MaxValue,
+            Prix = Double.MaxValue, 
             Type = TypeProduit.electronique
         };
         Produit yearbook = new()
@@ -58,7 +58,7 @@ public static class SeedData
             Type = TypeProduit.bureautique
 
         };
-        Produit saturne = new() 
+        Produit saturne = new()
         {
             Nom = "Saturne",
             Prix = 50,
@@ -68,15 +68,46 @@ public static class SeedData
         Produit ibm = new()
         {
             Nom = "IBM",
-            Prix = 212 000 000  ,
+            Prix = 212000000,
             Type = TypeProduit.electronique
 
         };
+        Produit reliqueDeLaMort = new()
+        {
+            Nom = "Relique de la mort",
+            Prix = 2,
+            Type = TypeProduit.mobilier
+        };
+
+        Produit pcDeClaverie = new()
+        {
+            Nom = "Pc de Claverie",
+            Prix = 348,     // penser à augmenter le prix pour les partiels , ou l'espionnage industrielle
+            Type = TypeProduit.bureautique
+        };
+                Produit souris = new Produit()
+        {
+            Nom = "Souris informatique de l'ENSC",
+            Prix = 5,
+            Type = TypeProduit.bureautique
+        };
+        Produit papierToilette = new Produit()
+        {
+            Nom = "Papier toilette de l'ENSC",
+            Prix = 0.5,
+            Type = TypeProduit.mobilier
+        };
+
         context.Produits.AddRange(
             ana,
             yearbook,
-            macroeconmics,
-            calculus
+            saturne,
+            ibm,
+            reliqueDeLaMort,
+            pcDeClaverie,
+            souris,
+            papierToilette
+
         );
 
         // Add commandes
@@ -84,22 +115,22 @@ public static class SeedData
             new Commande
             {
                 Client = nicolas,
-                Produit = ana, 
+                Produit = ana,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
             {
                 Client = nicolas,
-                Produit = ana ,
-                Quantite = 0,
+                Produit = yearbook,
+                Quantite = 1,
                 Date = DateTime.Parse("2018-09-01")
 
             },
             new Commande
             {
-                Client = alonso,
-                Produit = ana ,
+                Client = Lea,
+                Produit = pcDeClaverie,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
 
@@ -107,21 +138,21 @@ public static class SeedData
             new Commande
             {
                 Client = anand,
-                Produit = ana ,
+                Produit = ibm,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
             {
                 Client = anand,
-                Produit = ana ,
+                Produit = saturne,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
             {
                 Client = barzdukas,
-                Produit = ana,
+                Produit = reliqueDeLaMort,
                 Quantite = 0,
                 Date = DateTime.Parse("2018-09-01")
             }
