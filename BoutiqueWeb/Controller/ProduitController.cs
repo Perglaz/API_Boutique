@@ -16,7 +16,7 @@ public class ProduitController : ControllerBase
     // GET: api/produit
     [HttpGet]
     [SwaggerOperation(Summary = "Récupérer tous les produits", Description = "Renvoie la liste de tous les produits")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Produit(s) trouvé(s)", typeof(Produit))]
+    [SwaggerResponse(StatusCodes.Status200OK, "Produit(s) trouvé(s)", typeof(ProduitDTO))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit(s) trouvé(s)")]
     public async Task<ActionResult<IEnumerable<ProduitDTO>>> GetProduits()
     {
@@ -28,7 +28,7 @@ public class ProduitController : ControllerBase
     // GET: api/produit/2
     [HttpGet("{id}")]
     [SwaggerOperation(Summary = "Récupérer un produit avec son id", Description = "Renvoie un produit spécifique visé par son identifiant")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Produit trouvé", typeof(Produit))]
+    [SwaggerResponse(StatusCodes.Status200OK, "Produit trouvé", typeof(ProduitDTO))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit trouvé")]
     public async Task<ActionResult<ProduitDTO>> GetProduit([SwaggerParameter("L'identifiant unique du produit", Required = true)]int id)
     {
@@ -48,7 +48,7 @@ public class ProduitController : ControllerBase
     // POST: api/produit
     [HttpPost]
     [SwaggerOperation(Summary = "Créer un nouveau produit", Description = "Créé un nouveau produit")]
-    [SwaggerResponse(StatusCodes.Status201Created, "Produit créé", typeof(Client))]
+    [SwaggerResponse(StatusCodes.Status201Created, "Produit créé", typeof(ProduitDTO))]
     public async Task<ActionResult<Produit>> PostProduit(ProduitDTO produitDTO)
     {
         Produit produit = new(produitDTO);
@@ -62,7 +62,7 @@ public class ProduitController : ControllerBase
     // PUT: api/produit/2
     [HttpPut("{id}")] 
     [SwaggerOperation(Summary = "Mise à jour d'un produit avec son id", Description = "Met à jour un produit spécifique visé par son identifiant")]
-    [SwaggerResponse(StatusCodes.Status204NoContent, "Produit mis à jour", typeof(Produit))]
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Produit mis à jour", typeof(ProduitDTO))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Produit pas trouvé")]
     public async Task<IActionResult> PutProduit([SwaggerParameter("L'identifiant unique du produit", Required = true)]int id, ProduitDTO produitDTO)
     {
@@ -93,7 +93,7 @@ public class ProduitController : ControllerBase
     // DELETE: api/produit/2
     [HttpDelete("{id}")]
      [SwaggerOperation(Summary = "Supprime un produit avec son id", Description = "Supprime un produit spécifique visé par son identifiant")]
-    [SwaggerResponse(StatusCodes.Status204NoContent, "Produit supprimé", typeof(Produit))]
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Produit supprimé", typeof(ProduitDTO))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Produit pas trouvé")]
     public async Task<IActionResult> DeleteProduit([SwaggerParameter("L'identifiant unique du produit", Required = true)] int id)
     {
