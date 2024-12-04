@@ -51,7 +51,7 @@ public class ClientController : ControllerBase
 
     // POST: api/client
     [HttpPost]
-    [SwaggerOperation(Summary = "Create a new client", Description = "Creates a new client ")]
+    [SwaggerOperation(Summary = "Récupérer tous les clients", Description = "Renvoie la liste de tous clients ")]
     [SwaggerResponse(StatusCodes.Status201Created, "Client created")]
     public async Task<ActionResult<Client>> PostClient(ClientDTO clientDTO)
     {
