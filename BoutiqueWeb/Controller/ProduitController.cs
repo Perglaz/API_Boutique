@@ -48,8 +48,8 @@ public class ProduitController : ControllerBase
     // POST: api/produit
     [HttpPost]
     [SwaggerOperation(Summary = "Créé un nouveau produit", Description = "Créé un nouveau produit")]
-    [SwaggerResponse(StatusCodes.Status201Created, "Produit créé")]
-    public async Task<ActionResult<Produit>> PostProduit(ProduitDTO produitDTO)
+    [SwaggerResponse(StatusCodes.Status201Created, "Produit créé", typeof(ProduitDTO))]
+    public async Task<ActionResult<ProduitDTO>> PostProduit(ProduitDTO produitDTO)
     {
         Produit produit = new(produitDTO);
 
@@ -94,7 +94,7 @@ public class ProduitController : ControllerBase
     [HttpDelete("{id}")]
      [SwaggerOperation(Summary = "Supprime un produit avec son id", Description = "Supprime un produit spécifique visé par son identifiant")]
     [SwaggerResponse(StatusCodes.Status204NoContent, "Produit supprimé")]
-    [SwaggerResponse(StatusCodes.Status404NotFound, "Produit pas trouvé")]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit trouvé")]
     public async Task<IActionResult> DeleteProduit([SwaggerParameter("L'identifiant unique du produit", Required = true)] int id)
     {
         var produit = await _context.Produits.FindAsync(id);
