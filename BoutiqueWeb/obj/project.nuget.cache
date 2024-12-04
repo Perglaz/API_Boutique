@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "y4HduQzBwNbRyIky95RozQTyGXQIKilcycW4YxTzNnzntW6mQBje29hdsM7/j9uUroRL+8JheN/FOj/+BB5S7w==",
+  "dgSpecHash": "V33k8fKok8UYvbjd23Q3wYHUb9N6HDEJd7MS2lNnEdO3b0f4aW/447hwjndRv0HFn1YZuDtj/fYPyb0KdGGLqg==",
   "success": true,
-  "projectFilePath": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj",
+  "projectFilePath": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre-1\\BoutiqueWeb\\BoutiqueWeb.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\lcornet001\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\lcornet001\\.nuget\\packages\\microsoft.aspnetcore.openapi\\8.0.6\\microsoft.aspnetcore.openapi.8.0.6.nupkg.sha512",

@@ -1,6 +1,4 @@
 
-namespace BoutiqueWeb.Data;
-
 public static class SeedData
 {
     public static void Init()
@@ -13,7 +11,7 @@ public static class SeedData
         }
 
         // Add clients
-        Client nicolas = new()
+       Client nicolas = new()
         {
             Nom = "Lespiaucq", // Attention aux commandes, ne pas vexer
             Prenom = "Nicolas",
@@ -114,9 +112,9 @@ public static class SeedData
         context.Commandes.AddRange(
             new Commande
             {
-                Client = nicolas,
+                Client = anand,
                 Produit = ana,
-                Quantite = 0,
+                Quantite = 1,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
@@ -131,7 +129,7 @@ public static class SeedData
             {
                 Client = Lea,
                 Produit = pcDeClaverie,
-                Quantite = 0,
+                Quantite = 3,
                 Date = DateTime.Parse("2018-09-01")
 
             },
@@ -146,14 +144,14 @@ public static class SeedData
             {
                 Client = anand,
                 Produit = saturne,
-                Quantite = 0,
+                Quantite = 1,
                 Date = DateTime.Parse("2018-09-01")
             },
             new Commande
             {
                 Client = barzdukas,
                 Produit = reliqueDeLaMort,
-                Quantite = 0,
+                Quantite = 7,
                 Date = DateTime.Parse("2018-09-01")
             }
         );

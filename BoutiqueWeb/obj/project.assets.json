@@ -3696,11 +3696,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj",
+      "projectUniqueName": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre-1\\BoutiqueWeb\\BoutiqueWeb.csproj",
       "projectName": "BoutiqueWeb",
-      "projectPath": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj",
+      "projectPath": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre-1\\BoutiqueWeb\\BoutiqueWeb.csproj",
       "packagesPath": "C:\\Users\\lcornet001\\.nuget\\packages\\",
-      "outputPath": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\obj\\",
+      "outputPath": "H:\\2A\\GENIE_LOG\\classroom-projet-bisrepetita-cornet-la_marre-1\\BoutiqueWeb\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\lcornet001\\AppData\\Roaming\\NuGet\\NuGet.Config"
