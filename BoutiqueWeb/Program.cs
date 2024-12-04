@@ -5,8 +5,6 @@ SeedData.Init();
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-// The aim of this is to add API controllers to the application
-builder.Services.AddControllers();
 
 // The aim of this is to add API controllers to the application
 builder.Services.AddControllers()
