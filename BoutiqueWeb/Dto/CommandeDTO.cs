@@ -12,6 +12,6 @@ public class CommandeDTO {
         Client_id = commande.Client.Id;
         Produit_id = commande.Produit.Id;
         Quantite = commande.Quantite;
-        Date = commande.Date.ToString(); // "2024-12-11T10:23:58.662Z" mauvais format, a modifier 
+        Date = commande.Date.ToString("yyyy-MM-dd"); // "2024-12-11T10:23:58.662Z" mauvais format, a modifier 
     }
 }

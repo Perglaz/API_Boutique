@@ -1,3 +1,4 @@
+using System.Globalization;
 
 public class Commande {
     public int Id {get;set;}
@@ -13,7 +14,7 @@ public class Commande {
         // client et produit sont initialisés dans le controller
         Quantite = commandeDTO.Quantite;
         CultureInfo provider = CultureInfo.InvariantCulture; // à vérifier, inutile de base
-        Date = DateTime.ParseExact(commandeDTO.Date, "YYYY-MM-DD", provider); // à vérifier, inutile de base
+        Date = DateTime.ParseExact(commandeDTO.Date, "yyyy-mm-dd", provider); // à vérifier, inutile de base
     }
 }
     
