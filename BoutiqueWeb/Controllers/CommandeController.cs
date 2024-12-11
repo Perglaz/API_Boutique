@@ -20,7 +20,7 @@ public class CommandeController : ControllerBase
     // GET: api/commande
     [HttpGet]
     [SwaggerOperation(Summary = "Récupère tous les commandes", Description = "Renvoie la liste de tous commandes ")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Commande(s) trouvée(s)", typeof(CommandeDTO))] // TODO tenter de mettre une liste ? 
+    [SwaggerResponse(StatusCodes.Status200OK, "Commande(s) trouvée(s)", typeof(List<CommandeDTO>))] // TODO faire pareil ailleurs
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de Commande(s) trouvée(s)")]
 
     public async Task<ActionResult<IEnumerable<CommandeDTO>>> GetCommandes() 
