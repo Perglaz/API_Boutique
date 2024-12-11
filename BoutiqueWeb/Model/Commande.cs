@@ -1,8 +1,19 @@
+
 public class Commande {
     public int Id {get;set;}
-    public Client Client {get;set;} = null!; 
-    public Produit Produit {get;set;} = null!;
+    public Client Client {get;set;} = null!; // inicié dans le controller
+    public Produit Produit {get;set;} = null!;// initié dans le controller
     public int Quantite {get;set;}
     public DateTime Date {get;set;} // date format dans le DTO : “YYYY - MM - DD”
+
+    public Commande(){}
+
+    public Commande(CommandeDTO commandeDTO){
+        Id = commandeDTO.Id;
+        // client et produit sont initialisés dans le controller
+        Quantite = commandeDTO.Quantite;
+        CultureInfo provider = CultureInfo.InvariantCulture; // à vérifier, inutile de base
+        Date = DateTime.ParseExact(commandeDTO.Date, "YYYY-MM-DD", provider); // à vérifier, inutile de base
+    }
 }
     
