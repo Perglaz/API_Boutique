@@ -16,7 +16,7 @@ public class ProduitController : ControllerBase
     // GET: api/produit
     [HttpGet]
     [SwaggerOperation(Summary = "Récupère tous les produits", Description = "Renvoie la liste de tous les produits")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Produit(s) trouvé(s)", typeof(ProduitDTO))]
+    [SwaggerResponse(StatusCodes.Status200OK, "Produit(s) trouvé(s)", typeof(List<ProduitDTO>))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit(s) trouvé(s)")]
     public async Task<ActionResult<IEnumerable<ProduitDTO>>> GetProduits()
     {

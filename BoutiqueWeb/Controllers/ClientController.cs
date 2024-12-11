@@ -19,7 +19,7 @@ public class ClientController : ControllerBase
     // GET: api/client
     [HttpGet]
     [SwaggerOperation(Summary = "Récupère tous les clients", Description = "Renvoie la liste de tous clients ")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Client(s) trouvé(s)", typeof(ClientDTO))] // TODO tenter de mettre une liste ? 
+    [SwaggerResponse(StatusCodes.Status200OK, "Client(s) trouvé(s)", typeof(List<ClientDTO>))] 
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit(s) trouvé(s)")]
 
     public async Task<ActionResult<IEnumerable<ClientDTO>>> GetClients()
