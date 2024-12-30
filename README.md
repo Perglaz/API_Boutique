@@ -1,5 +1,7 @@
 
 # BoutiqueWeb
+lien du site s'il ne s'ouvre pas automatiquement à l'excecution : 
+http://localhost:7044/swagger
 
 Présentation : 
 
@@ -28,3 +30,4 @@ gitignore :
 dotnet new gitignore 
 
 UML : 
+

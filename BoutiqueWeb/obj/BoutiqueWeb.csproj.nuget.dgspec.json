@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "H:\\2A\\informatiko\\Programartekniko\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj": {}
+    "H:\\2A\\informatiko\\Programartekniko\\Projekto\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj": {}
   },
   "projects": {
-    "H:\\2A\\informatiko\\Programartekniko\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj": {
+    "H:\\2A\\informatiko\\Programartekniko\\Projekto\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "H:\\2A\\informatiko\\Programartekniko\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj",
+        "projectUniqueName": "H:\\2A\\informatiko\\Programartekniko\\Projekto\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj",
         "projectName": "BoutiqueWeb",
-        "projectPath": "H:\\2A\\informatiko\\Programartekniko\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj",
+        "projectPath": "H:\\2A\\informatiko\\Programartekniko\\Projekto\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\BoutiqueWeb.csproj",
         "packagesPath": "C:\\Users\\plamarre\\.nuget\\packages\\",
-        "outputPath": "H:\\2A\\informatiko\\Programartekniko\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\obj\\",
+        "outputPath": "H:\\2A\\informatiko\\Programartekniko\\Projekto\\classroom-projet-bisrepetita-cornet-la_marre\\BoutiqueWeb\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\plamarre\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -60,6 +60,10 @@
             "Swashbuckle.AspNetCore": {
               "target": "Package",
               "version": "[6.4.0, )"
+            },
+            "Swashbuckle.AspNetCore.Annotations": {
+              "target": "Package",
+              "version": "[7.1.0, )"
             }
           },
           "imports": [
