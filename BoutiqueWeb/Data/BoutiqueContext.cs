@@ -4,6 +4,8 @@ public class BoutiqueContext : DbContext
 {
     public DbSet<Client> Clients { get; set; } = null!;
     public DbSet<Produit> Produits { get; set; } = null!;
+    public DbSet<GestionProduit> GestionProduits { get; set; } = null!;
+
     public DbSet<Commande> Commandes { get; set; } = null!;
 
     public string DbPath { get; private set; }
