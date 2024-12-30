@@ -52,8 +52,8 @@ public class CommandeController : ControllerBase
 
     // POST: api/commande
     [HttpPost]
-    [SwaggerOperation(Summary = "Créé une nouvelle commande", Description = "Créé une nouvelle commande ")]
-    [SwaggerResponse(StatusCodes.Status201Created, "Commande créée", typeof(CommandeDTO))]
+    [SwaggerOperation(Summary = "Crée une nouvelle commande", Description = "Crée une nouvelle commande ")]
+    [SwaggerResponse(StatusCodes.Status201Created, "Commande créee", typeof(CommandeDTO))]
     public async Task<ActionResult<CommandeDTO>> PostCommande(CommandeDTO commandeDTO)
     {
         Commande commande = new(commandeDTO);

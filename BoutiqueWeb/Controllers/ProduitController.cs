@@ -47,8 +47,8 @@ public class ProduitController : ControllerBase
 
     // POST: api/produit
     [HttpPost]
-    [SwaggerOperation(Summary = "Créé un nouveau produit", Description = "Créé un nouveau produit")]
-    [SwaggerResponse(StatusCodes.Status201Created, "Produit créé", typeof(ProduitDTO))]
+    [SwaggerOperation(Summary = "Crée un nouveau produit", Description = "Crée un nouveau produit")]
+    [SwaggerResponse(StatusCodes.Status201Created, "Produit crée", typeof(ProduitDTO))]
     public async Task<ActionResult<ProduitDTO>> PostProduit(ProduitDTO produitDTO)
     {
         Produit produit = new(produitDTO);
