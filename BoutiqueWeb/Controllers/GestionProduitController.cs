@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Swashbuckle.AspNetCore.Annotations; // necesario para las anotaciónes
+using Swashbuckle.AspNetCore.Annotations; 
 
 namespace ApiBoutique.Controllers;
 
