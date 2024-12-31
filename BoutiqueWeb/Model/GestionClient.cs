@@ -18,9 +18,32 @@ public class GestionClient
                 {
                     Id = g.Key.Id, // Id du produit
                     Nom = g.Key.Nom, // Nom du produit
+                    Prix = CompterTotal(commandes)
                    // Somme des montants pour ce produit
                 })
                 .ToList();
+    }
+     public double CompterTotal(List<Commande> commandes)
+  {  // Vérification si la liste est nulle ou vide
+       // if (commandes == null || commandes.Count == 0)
+         //   return new List<string>();
+
+        // Liste pour stocker les résultats
+        double total=0;
+
+        // Calcul des totaux
+        foreach (var produit in Produits)
+        {
+
+            foreach (var commande in commandes)
+            {
+                if (commande.Client.Id == Id && commande.Produit.Id == produit.Id)
+                {
+                    total += commande.Quantite * commande.Produit.Prix;
+                }
+            }
+        }
+        return total;
     }
 
         public GestionClient(GestionClientDTO gestionClientDTO)
