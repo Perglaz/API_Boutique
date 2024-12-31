@@ -10,7 +10,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BoutiqueWeb.Migrations
 {
     [DbContext(typeof(BoutiqueContext))]
-    [Migration("20241204092318_InitialCreate")]
+    [Migration("20241229133121_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
