@@ -44,7 +44,7 @@ public class GestionClientController : ControllerBase
     )]
     [SwaggerResponse(StatusCodes.Status200OK, "Client trouvé", typeof(GestionClient))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de client trouvé")]
-    public async Task<ActionResult<GestionClient>> GetGestionClient(int id)
+    public async Task<ActionResult<GestionClientDTO>> GetGestionClient(int id)
     {
         var client = await _context.Clients.SingleOrDefaultAsync(t => t.Id == id);
 
@@ -56,6 +56,6 @@ public class GestionClientController : ControllerBase
         var gestionClientsDto = _context
             .Clients.Select(c => new GestionClient(client, commandes))
             .ToListAsync();
-        return new GestionClient(client, commandes); // c'est un DTO
+        return new GestionClientDTO(client, commandes);
     }
 }
