@@ -11,12 +11,16 @@ public class GestionProduit
 
     public GestionProduit() { }
 
-    public GestionProduit(List<Commande> commandes)
+    public GestionProduit(Produit produit, List<Commande> commandes)
     {
-        Id = commandes[0].Produit.Id;
-        Nom = commandes[0].Produit.Nom;
-        Quantite = commandes.Count;
-        Clients = CompterClients(commandes);
+        Id = produit.Id;
+        Nom = produit.Nom;
+
+        List<Commande> commandesProduit = commandes.Where(c => c.Produit.Id == Id).ToList(); // filtre le produit qu'on veut
+
+        Clients = CompterClients(commandesProduit);
+        Commandes = commandesProduit.Count;
+        Quantite = CompterQuantite(commandesProduit);
     }
 
     public GestionProduit(GestionProduitDTO gestionProduitDTO)
@@ -35,16 +39,40 @@ public class GestionProduit
     }
 
     public int CompterClients(List<Commande> commandes)
-    { // j'ai pas encore testé la fonction
+    {
         // tester si c'est null/vide  ?
         List<Client> clients = [];
         foreach (Commande com in commandes)
         {
-            if (true) // faut que je retrouve la fonction pour vérifier la présence d'un objet dans une lsite
+            if (clients.Contains(com.Client))
             {
                 clients.Add(com.Client);
             }
         }
         return clients.Count;
+    }
+
+    public int CompterQuantite(List<Commande> commandes)
+    {
+        int quantite = 0;
+        foreach (Commande com in commandes)
+        {
+            quantite += com.Quantite;
+        }
+        return quantite;
+    }
+
+    public DateTime RechercheDerniereCommande(List<Commande> commandes)
+    {
+        DateTime derniere_commande = commandes[0].Date;
+
+        foreach (Commande com in commandes)
+        {
+            if (DateTime.Compare(derniere_commande, com.Date) > 0) // Si la date derniere_commande est ultérieure
+            {
+                derniere_commande = com.Date;
+            }
+        }
+        return derniere_commande;
     }
 }
