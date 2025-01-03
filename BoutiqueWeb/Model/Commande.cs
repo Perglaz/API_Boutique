@@ -1,15 +1,17 @@
 using System.Globalization;
 
-public class Commande {
-    public int Id {get;set;}
-    public Client Client {get;set;} = null!; // inicié dans le controller
-    public Produit Produit {get;set;} = null!;// initié dans le controller
-    public int Quantite {get;set;}
-    public DateTime Date {get;set;} // date format dans le DTO : “YYYY - MM - DD”
+public class Commande
+{
+    public int Id { get; set; }
+    public Client Client { get; set; } = null!; // inicié dans le controller
+    public Produit Produit { get; set; } = null!; // initié dans le controller
+    public int Quantite { get; set; }
+    public DateTime Date { get; set; } // date format dans le DTO : “YYYY - MM - DD”
 
-    public Commande(){}
+    public Commande() { }
 
-    public Commande(CommandeDTO commandeDTO){
+    public Commande(CommandeDTO commandeDTO)
+    {
         Id = commandeDTO.Id;
         // client et produit sont initialisés dans le controller
         Quantite = commandeDTO.Quantite;
@@ -17,4 +19,3 @@ public class Commande {
         Date = DateTime.ParseExact(commandeDTO.Date, "yyyy-mm-dd", provider); // à vérifier, inutile de base
     }
 }
-    

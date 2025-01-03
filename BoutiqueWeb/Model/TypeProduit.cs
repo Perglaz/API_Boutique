@@ -1,4 +1,6 @@
 public enum TypeProduit
 {
-    mobilier, bureautique, electronique
+    mobilier,
+    bureautique,
+    electronique,
 }
