@@ -16,6 +16,6 @@ public class GestionProduitDTO
         Clients = gestionProduit.Clients;
         Commandes = gestionProduit.Commandes;
         Quantite = gestionProduit.Quantite;
-        Derniere_commande = gestionProduit.Derniere_commande.ToString("yyyy-MM-dd");
+        Derniere_commande = gestionProduit.Derniere_commande.ToString("yyyy-MM-dd"); // faire un cas spécial s'il n'y a pas de commande ?
     }
 }

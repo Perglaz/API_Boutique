@@ -21,6 +21,7 @@ public class GestionProduit
         Clients = CompterClients(commandesProduit);
         Commandes = commandesProduit.Count;
         Quantite = CompterQuantite(commandesProduit);
+        Derniere_commande = RechercheDerniereCommande(commandesProduit);
     }
 
     public GestionProduit(GestionProduitDTO gestionProduitDTO)
@@ -44,7 +45,7 @@ public class GestionProduit
         List<Client> clients = [];
         foreach (Commande com in commandes)
         {
-            if (clients.Contains(com.Client))
+            if (!clients.Contains(com.Client))
             {
                 clients.Add(com.Client);
             }
@@ -64,6 +65,10 @@ public class GestionProduit
 
     public DateTime RechercheDerniereCommande(List<Commande> commandes)
     {
+        if (commandes.Count == 0)
+        {
+            return new DateTime(1, 1, 1);
+        }
         DateTime derniere_commande = commandes[0].Date;
 
         foreach (Commande com in commandes)
