@@ -3,7 +3,7 @@ using System.Globalization;
 public class Commande
 {
     public int Id { get; set; }
-    public Client Client { get; set; } = null!; // inicié dans le controller
+    public Client Client { get; set; } = null!; // initié dans le controller
     public Produit Produit { get; set; } = null!; // initié dans le controller
     public int Quantite { get; set; }
     public DateTime Date { get; set; } // date format dans le DTO : “YYYY - MM - DD”
