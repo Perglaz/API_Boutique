@@ -11,13 +11,11 @@ public class BoutiqueContext : DbContext
 
     public string DbPath { get; private set; }
 
-
     public BoutiqueContext()
     {
         // Path to SQLite database file
         DbPath = "BoutiqueWeb.db";
     }
-
 
     // The following configures EF to create a SQLite database file locally
     protected override void OnConfiguring(DbContextOptionsBuilder options)
