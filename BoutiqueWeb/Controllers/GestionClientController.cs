@@ -51,11 +51,11 @@ public class GestionClientController : ControllerBase
         if (client == null)
             return NotFound();
 
-        var commandes = _context.Commandes.Include(c => client).Include(c => c.Produit).ToList();
+        var commandes = _context.Commandes.Include(c => c.Client).Include(c => c.Produit).ToList();
 
         var gestionClientsDto = _context
             .Clients.Select(c => new GestionClient(client, commandes))
             .ToListAsync();
-        return new GestionClient(client, commandes);
+        return new GestionClient(client, commandes); // c'est un DTO
     }
 }
