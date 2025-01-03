@@ -17,8 +17,15 @@ public class GestionClientController : ControllerBase
 
     // GET: /api/gestion/client
     [HttpGet]
-    [SwaggerOperation(Summary = "Récupère tous les clients avec leurs détails", Description = "Renvoie la liste de tous les clients et leurs produits agrégés")]
-    [SwaggerResponse(StatusCodes.Status200OK, "Client(s) trouvé(s)", typeof(List<GestionClientDTO>))]
+    [SwaggerOperation(
+        Summary = "Récupère tous les clients avec leurs détails",
+        Description = "Renvoie la liste de tous les clients et leurs produits agrégés"
+    )]
+    [SwaggerResponse(
+        StatusCodes.Status200OK,
+        "Client(s) trouvé(s)",
+        typeof(List<GestionClientDTO>)
+    )]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de client(s) trouvé(s)")]
     public async Task<ActionResult<IEnumerable<GestionClientDTO>>> GetClients()
     {
@@ -31,7 +38,10 @@ public class GestionClientController : ControllerBase
 
     // GET: /api/gestion/client/{id}
     [HttpGet("{id}")]
-    [SwaggerOperation(Summary = "Récupère un client par son id avec ses détails", Description = "Renvoie un client spécifique et ses produits agrégés")]
+    [SwaggerOperation(
+        Summary = "Récupère un client par son id avec ses détails",
+        Description = "Renvoie un client spécifique et ses produits agrégés"
+    )]
     [SwaggerResponse(StatusCodes.Status200OK, "Client trouvé", typeof(GestionClient))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de client trouvé")]
     public async Task<ActionResult<GestionClient>> GetGestionClient(int id)
@@ -46,9 +56,6 @@ public class GestionClientController : ControllerBase
         var gestionClientsDto = _context
             .Clients.Select(c => new GestionClient(client, commandes))
             .ToListAsync();
-        return new GestionClient(client,commandes);
-
-
-
+        return new GestionClient(client, commandes);
     }
 }

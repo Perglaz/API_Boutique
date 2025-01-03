@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-using Swashbuckle.AspNetCore.Annotations; 
+using Swashbuckle.AspNetCore.Annotations;
 
 namespace ApiBoutique.Controllers;
 
@@ -15,13 +15,18 @@ public class GestionProduitController : ControllerBase
         _context = context;
     }
 
-
     // GET: api/gestion/produit
     [HttpGet]
-    [SwaggerOperation(Summary = "Récupère tous les gestionproduits", Description = "Renvoie la liste de tous gestionproduits ")]
-    [SwaggerResponse(StatusCodes.Status200OK, "GestionProduit(s) trouvé(s)", typeof(List<GestionProduitDTO>))]
+    [SwaggerOperation(
+        Summary = "Récupère tous les gestionproduits",
+        Description = "Renvoie la liste de tous gestionproduits "
+    )]
+    [SwaggerResponse(
+        StatusCodes.Status200OK,
+        "GestionProduit(s) trouvé(s)",
+        typeof(List<GestionProduitDTO>)
+    )]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit(s) trouvé(s)")]
-
     public async Task<ActionResult<IEnumerable<GestionProduitDTO>>> GetGestionProduits()
     {
         // Get gestion/produits
@@ -31,20 +36,23 @@ public class GestionProduitController : ControllerBase
 
     // GET: api/gestion/produit/2
     [HttpGet("{id}")]
-    [SwaggerOperation(Summary = "Récupère un gestionproduit par son id", Description = "Renvoie un gestionproduit spécifique visé par son identifiant")]
+    [SwaggerOperation(
+        Summary = "Récupère un gestionproduit par son id",
+        Description = "Renvoie un gestionproduit spécifique visé par son identifiant"
+    )]
     [SwaggerResponse(StatusCodes.Status200OK, "GestionProduit trouvé", typeof(GestionProduitDTO))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de gestionproduit trouvé")]
-    public async Task<ActionResult<GestionProduitDTO>> GetGestionProduit([SwaggerParameter("L'identifiant unique du gestionproduit", Required = true)] int id)
+    public async Task<ActionResult<GestionProduitDTO>> GetGestionProduit(
+        [SwaggerParameter("L'identifiant unique du gestionproduit", Required = true)] int id
+    )
     {
-        // Find a specific gestionproduit 
+        // Find a specific gestionproduit
         // SingleAsync() throws an exception if no gestionproduit is found (which is possible, depending on id)
         // SingleOrDefaultAsync() is a safer choice here
         var gestionproduit = await _context.GestionProduits.SingleOrDefaultAsync(t => t.Id == id);
 
-
         if (gestionproduit == null)
             return NotFound();
-
 
         return new GestionProduitDTO(gestionproduit);
     }
