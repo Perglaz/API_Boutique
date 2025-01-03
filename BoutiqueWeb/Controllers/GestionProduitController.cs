@@ -18,8 +18,8 @@ public class GestionProduitController : ControllerBase
     // GET: api/gestion/produit
     [HttpGet]
     [SwaggerOperation(
-        Summary = "Récupère tous les gestionproduits",
-        Description = "Renvoie la liste de tous gestionproduits "
+        Summary = "Récupère tous les produits avec leurs détails ",
+        Description = "Renvoie la liste de tous produits avec leurs détails "
     )]
     [SwaggerResponse(
         StatusCodes.Status200OK,
@@ -30,15 +30,20 @@ public class GestionProduitController : ControllerBase
     public async Task<ActionResult<IEnumerable<GestionProduitDTO>>> GetGestionProduits()
     {
         // Get gestion/produits
-        var gestionproduits = _context.GestionProduits.Select(x => new GestionProduitDTO(x));
-        return await gestionproduits.ToListAsync();
+        var commandes = _context.Commandes.Include(c => c.Client).Include(c => c.Produit).ToList();
+        var gestionproduits = _context.Produits.Select(p => new GestionProduit(p, commandes));
+
+        var gestionProduitsDTO = gestionproduits
+            .Select(p => new GestionProduitDTO(p))
+            .ToListAsync();
+        return await gestionProduitsDTO;
     }
 
     // GET: api/gestion/produit/2
     [HttpGet("{id}")]
     [SwaggerOperation(
-        Summary = "Récupère un gestionproduit par son id",
-        Description = "Renvoie un gestionproduit spécifique visé par son identifiant"
+        Summary = "Récupère un produit par son id, avec ses détails",
+        Description = "Renvoie un produit spécifique visé par son identifiant, avec des détails"
     )]
     [SwaggerResponse(StatusCodes.Status200OK, "GestionProduit trouvé", typeof(GestionProduitDTO))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de gestionproduit trouvé")]
@@ -47,13 +52,13 @@ public class GestionProduitController : ControllerBase
     )
     {
         // Find a specific gestionproduit
-        // SingleAsync() throws an exception if no gestionproduit is found (which is possible, depending on id)
-        // SingleOrDefaultAsync() is a safer choice here
-        var gestionproduit = await _context.GestionProduits.SingleOrDefaultAsync(t => t.Id == id);
 
-        if (gestionproduit == null)
+        var produit = await _context.Produits.SingleOrDefaultAsync(t => t.Id == id);
+
+        if (produit == null)
             return NotFound();
-
-        return new GestionProduitDTO(gestionproduit);
+        var commandes = _context.Commandes.Include(p => p.Client).Include(p => p.Produit).ToList();
+        var gestionProduit = new GestionProduit(produit, commandes);
+        return new GestionProduitDTO(gestionProduit);
     }
 }
