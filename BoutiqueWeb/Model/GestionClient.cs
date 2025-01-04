@@ -35,6 +35,6 @@ public class GestionClient
 public class ProduitInfo
 {
     public int Id { get; set; } // Id du produit
-    public string Nom { get; set; } = string.Empty; // Nom du produit
+    public string Nom { get; set; } = null!; // Nom du produit
     public double Total { get; set; } // Total commandé pour ce produit
 }
