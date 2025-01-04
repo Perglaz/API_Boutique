@@ -38,20 +38,6 @@ public class GestionProduit
         ); // à vérifier, inutile de base
     }
 
-    public int CompterClients(List<Commande> commandes)
-    {
-        // tester si c'est null/vide  ?
-        List<Client> clients = [];
-        foreach (Commande com in commandes)
-        {
-            if (!clients.Contains(com.Client))
-            {
-                clients.Add(com.Client);
-            }
-        }
-        return clients.Count;
-    }
-
     public int CompterQuantite(List<Commande> commandes)
     {
         int quantite = 0;
