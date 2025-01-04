@@ -1,14 +1,16 @@
 using System.Globalization;
-public class GestionCommande {
 
+public class GestionCommande
+{
     public DateTime Date { get; set; } // date format dans le DTO : “YYYY - MM - DD”
-    public int NombreCommandes {get;set;} // nombre de commande ce jour
-    public int NombreClients {get;set;} // nombre de client ce jour
+    public int NombreCommandes { get; set; } // nombre de commande ce jour
+    public int NombreClients { get; set; } // nombre de client ce jour
 
-    public double TotalCommande {get;set;} // total commandé en euros
+    public double TotalCommande { get; set; } // total commandé en euros
 
-public GestionCommande(){}
- public GestionCommande(DateTime date, IEnumerable<Commande> commandes)
+    public GestionCommande() { }
+
+    public GestionCommande(DateTime date, IEnumerable<Commande> commandes)
     {
         Date = date;
         NombreCommandes = commandes.Count(); // Nombre total de commandes
@@ -16,7 +18,11 @@ public GestionCommande(){}
         TotalCommande = commandes.Sum(c => c.Quantite * c.Produit.Prix); // Total des commandes
     }
 
- public static List<GestionCommande> CreerResumeCommandes(IEnumerable<Commande> commandes, string? type, DateTime? apres)
+    public static List<GestionCommande> CreerResumeCommandes(
+        IEnumerable<Commande> commandes,
+        string? type,
+        DateTime? apres
+    )
     {
         // Filtrer par type si fourni
         if (!string.IsNullOrEmpty(type))
@@ -40,13 +46,13 @@ public GestionCommande(){}
             .OrderByDescending(gc => gc.Date) // Trier par date décroissante
             .ToList();
     }
-    
-public GestionCommande(GestionCommandeDTO gestionCommandeDTO){
+
+    public GestionCommande(GestionCommandeDTO gestionCommandeDTO)
+    {
         CultureInfo provider = CultureInfo.InvariantCulture; // à vérifier, inutile de base
         Date = DateTime.ParseExact(gestionCommandeDTO.Date, "yyyy-mm-dd", provider); // à vérifier, inutile de base
         NombreCommandes = gestionCommandeDTO.Nombre_commandes;
         NombreClients = gestionCommandeDTO.Nombre_clients;
         TotalCommande = gestionCommandeDTO.Total_commande;
-}
-
+    }
 }
