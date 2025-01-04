@@ -23,7 +23,7 @@ public class GestionProduitController : ControllerBase
     )]
     [SwaggerResponse(
         StatusCodes.Status200OK,
-        "GestionProduit(s) trouvé(s)",
+        "Produit(s) trouvé(s)",
         typeof(List<GestionProduitDTO>)
     )]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit(s) trouvé(s)")]
@@ -45,10 +45,10 @@ public class GestionProduitController : ControllerBase
         Summary = "Récupère un produit par son id, avec ses détails",
         Description = "Renvoie un produit spécifique visé par son identifiant, avec des détails"
     )]
-    [SwaggerResponse(StatusCodes.Status200OK, "GestionProduit trouvé", typeof(GestionProduitDTO))]
-    [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de gestionproduit trouvé")]
+    [SwaggerResponse(StatusCodes.Status200OK, "Produit trouvé", typeof(GestionProduitDTO))]
+    [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de produit trouvé")]
     public async Task<ActionResult<GestionProduitDTO>> GetGestionProduit(
-        [SwaggerParameter("L'identifiant unique du gestionproduit", Required = true)] int id
+        [SwaggerParameter("L'identifiant unique du produit", Required = true)] int id
     )
     {
         // Find a specific gestionproduit
