@@ -16,7 +16,7 @@ public static class SeedData
             Prenom = "Nicolas",
             Adresse = "109 Av. Roul, 33400 Talence", // ENSC
         };
-        Client Lea = new()
+        Client lea = new()
         {
             Nom = "Jourdan",
             Prenom = "Léa",
@@ -35,7 +35,7 @@ public static class SeedData
             Prenom = "Barzdukas",
             Adresse = "",
         };
-        context.Clients.AddRange(nicolas, Lea, charline, barzdukas);
+        context.Clients.AddRange(nicolas, lea, charline, barzdukas);
 
         // Add produits
         Produit ana = new()
@@ -106,35 +106,35 @@ public static class SeedData
                 Client = charline,
                 Produit = ana,
                 Quantite = 1,
-                Date = DateTime.Parse("2018-09-01"),
+                Date = DateTime.Parse("2025-01-01"),
             },
             new Commande
             {
                 Client = nicolas,
                 Produit = yearbook,
                 Quantite = 1,
-                Date = DateTime.Parse("2018-09-01"),
+                Date = DateTime.Parse("2024-09-01"),
             },
             new Commande
             {
-                Client = Lea,
+                Client = lea,
                 Produit = pcDeClaverie,
                 Quantite = 3,
-                Date = DateTime.Parse("2018-09-01"),
+                Date = DateTime.Parse("2024-12-21"),
             },
             new Commande
             {
                 Client = charline,
                 Produit = ibm,
                 Quantite = 0,
-                Date = DateTime.Parse("2018-09-01"),
+                Date = DateTime.Parse("2024-02-15"),
             },
             new Commande
             {
                 Client = charline,
                 Produit = saturne,
                 Quantite = 1,
-                Date = DateTime.Parse("2018-09-01"),
+                Date = DateTime.Parse("2024-10-04"),
             },
             new Commande
             {

@@ -10,14 +10,14 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace BoutiqueWeb.Migrations
 {
     [DbContext(typeof(BoutiqueContext))]
-    [Migration("20241229133121_InitialCreate")]
+    [Migration("20250104131808_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.0");
+            modelBuilder.HasAnnotation("ProductVersion", "8.0.0");
 
             modelBuilder.Entity("Client", b =>
                 {
@@ -69,6 +69,48 @@ namespace BoutiqueWeb.Migrations
                     b.ToTable("Commandes");
                 });
 
+            modelBuilder.Entity("GestionClient", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GestionClients");
+                });
+
+            modelBuilder.Entity("GestionProduit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Clients")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Commandes")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("Derniere_commande")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Quantite")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("GestionProduits");
+                });
+
             modelBuilder.Entity("Produit", b =>
                 {
                     b.Property<int>("Id")
@@ -90,6 +132,29 @@ namespace BoutiqueWeb.Migrations
                     b.ToTable("Produits");
                 });
 
+            modelBuilder.Entity("ProduitInfo", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("GestionClientId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Nom")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<double>("Total")
+                        .HasColumnType("REAL");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("GestionClientId");
+
+                    b.ToTable("ProduitInfo");
+                });
+
             modelBuilder.Entity("Commande", b =>
                 {
                     b.HasOne("Client", "Client")
@@ -107,6 +172,18 @@ namespace BoutiqueWeb.Migrations
                     b.Navigation("Client");
 
                     b.Navigation("Produit");
+                });
+
+            modelBuilder.Entity("ProduitInfo", b =>
+                {
+                    b.HasOne("GestionClient", null)
+                        .WithMany("Produits")
+                        .HasForeignKey("GestionClientId");
+                });
+
+            modelBuilder.Entity("GestionClient", b =>
+                {
+                    b.Navigation("Produits");
                 });
 #pragma warning restore 612, 618
         }
