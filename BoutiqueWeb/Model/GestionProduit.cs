@@ -17,8 +17,7 @@ public class GestionProduit
         Nom = produit.Nom;
 
         List<Commande> commandesProduit = commandes.Where(c => c.Produit.Id == Id).ToList(); // filtre le produit qu'on veut
-
-        Clients = CompterClients(commandesProduit);
+        Clients = commandesProduit.Select(c => c.Client.Id).Distinct().Count(); // Nombre unique de clients
         Commandes = commandesProduit.Count;
         Quantite = CompterQuantite(commandesProduit);
         Derniere_commande = RechercheDerniereCommande(commandesProduit);
