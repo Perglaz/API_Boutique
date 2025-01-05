@@ -52,7 +52,7 @@ public class GestionProduit
     {
         if (commandes.Count == 0)
         {
-            return new DateTime(1, 1, 1); // "0001-01-01"
+            return new DateTime(1, 1, 1); // "0001-01-01" date par défaut
         }
         DateTime derniere_commande = commandes[0].Date;
 
