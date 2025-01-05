@@ -14,6 +14,8 @@ public class UnitTestCommande
         commande.Quantite = 0; // Quantité nulle, ce qui doit déclencher une exception
     }
 
+    [TestMethod]
+    [ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void CommandeQuantiteInvalide2()
     {
         Commande commande = new();
