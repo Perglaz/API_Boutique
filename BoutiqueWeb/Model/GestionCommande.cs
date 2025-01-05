@@ -25,18 +25,18 @@ public class GestionCommande
     )
     {
         // Filtrer par type si fourni
-        if (!string.IsNullOrEmpty(type))
+        if (!string.IsNullOrEmpty(type)) //on regarde si le type est fourni
         {
             if (!Enum.TryParse(typeof(TypeProduit), type, true, out var typeProduit))
-                throw new ArgumentException($"Type de produit invalide : {type}");
+                throw new ArgumentException($"Type de produit invalide : {type}"); //on lève une exception si le type écrit est inexistant
 
-            commandes = commandes.Where(c => c.Produit.Type == (TypeProduit)typeProduit);
+            commandes = commandes.Where(c => c.Produit.Type == (TypeProduit)typeProduit); //on prend toutes les commandes qui possèdent des produits du type choisi
         }
 
         // Filtrer par date si fourni
-        if (apres.HasValue)
+        if (apres.HasValue) //on regarde si la date est fourni
         {
-            commandes = commandes.Where(c => c.Date >= apres.Value);
+            commandes = commandes.Where(c => c.Date >= apres.Value); //on prend toutes les commandes qui ont eu lieu après la date
         }
 
         // Grouper les commandes par date et générer les résumés
