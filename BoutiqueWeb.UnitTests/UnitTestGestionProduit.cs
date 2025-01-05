@@ -2,27 +2,9 @@ namespace BoutiqueWeb.UnitTests;
 
 using FluentAssertions;
 
-// Ecrire "dotnet test" dans ce dossier
 [TestClass]
-public class UnitTest1
+public class UnitTestGestionProduit
 {
-    /*
-        public int CompterQuantite(List<Commande> commandes)
-    public DateTime RechercherDerniereCommande(List<Commande> commandes)
-
-        public static List<GestionCommande> CreerResumeCommandes(
-        IEnumerable<Commande> commandes,
-        string? type,
-        DateTime? apres
-    )
-Écrivez une dizaine de test sur du métier c'est à dire sur des méthodes qui font quelque chose
-(un peu comme getPrix, et donc pas les get et set et les constructeurs).
-    
-    faire des tests de null ?
-    
-
-    */
-
     [TestMethod]
     public void TestRechercherDerniereCommande()
     {
@@ -122,7 +104,7 @@ public class UnitTest1
         {
             Client = charline,
             Produit = ibm,
-            Quantite = 0,
+            Quantite = 1,
             Date = DateTime.Parse("2024-02-15"),
         };
         Commande com7 = new()
@@ -259,7 +241,7 @@ public class UnitTest1
         {
             Client = lea,
             Produit = yearbook,
-            Quantite = 0,
+            Quantite = 1,
             Date = DateTime.Parse("2024-02-15"),
         };
         Commande com7 = new()
@@ -290,7 +272,7 @@ public class UnitTest1
         int anaQuantite2 = 6;
 
         List<Commande> commandesYearbook1 = new List<Commande>() { com4, com5, com6 };
-        int yearbookQuantite1 = 8;
+        int yearbookQuantite1 = 9;
         List<Commande> commandesYearbook2 = new List<Commande>() { com4, com5 };
         int yearbookQuantite2 = 8;
 
