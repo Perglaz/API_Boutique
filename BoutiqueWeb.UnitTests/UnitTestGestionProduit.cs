@@ -5,13 +5,6 @@ using FluentAssertions;
 [TestClass]
 public class UnitTestGestionProduit
 {
-    /*
-
-Écrivez une dizaine de test sur du métier c'est à dire sur des méthodes qui font quelque chose
-(un peu comme getPrix, et donc pas les get et set et les constructeurs).
-
-    */
-
     [TestMethod]
     public void TestRechercherDerniereCommande()
     {
@@ -320,7 +313,4 @@ public class UnitTestGestionProduit
             "La quantité n'est pas la bonne"
         );
     }
-
-    // tester "calcul prix"
-    // attention aux quantités nuls, gerer le set ?
 }
