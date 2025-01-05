@@ -111,7 +111,7 @@ public class UnitTestGestionProduit
         {
             Client = charline,
             Produit = ibm,
-            Quantite = 0,
+            Quantite = 1,
             Date = DateTime.Parse("2024-02-15"),
         };
         Commande com7 = new()
@@ -248,7 +248,7 @@ public class UnitTestGestionProduit
         {
             Client = lea,
             Produit = yearbook,
-            Quantite = 0,
+            Quantite = 1,
             Date = DateTime.Parse("2024-02-15"),
         };
         Commande com7 = new()
@@ -279,7 +279,7 @@ public class UnitTestGestionProduit
         int anaQuantite2 = 6;
 
         List<Commande> commandesYearbook1 = new List<Commande>() { com4, com5, com6 };
-        int yearbookQuantite1 = 8;
+        int yearbookQuantite1 = 9;
         List<Commande> commandesYearbook2 = new List<Commande>() { com4, com5 };
         int yearbookQuantite2 = 8;
 

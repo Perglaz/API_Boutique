@@ -8,10 +8,11 @@ public class UnitTestGestionCommande
     [TestMethod]
     public void TestCreerResumeCommandes()
     {
-        List<GestionCommande> CreerResumeCommandes(
-            IEnumerable<Commande> commandes,
-            string? type,
-            DateTime? apres
-        );
+        /*
+            List<GestionCommande> CreerResumeCommandes(
+                IEnumerable<Commande> commandes,
+                string? type,
+                DateTime? apres
+            );*/
     }
 }
