@@ -19,7 +19,7 @@ builder.Services.AddSwaggerGen();
 
 // Add the database context to the application
 // This will allow the application to interact with the database
-builder.Services.AddDbContext<BoutiqueContext>();
+builder.Services.AddDbContext<DataContext>();
 
 // enable annotations
 builder.Services.AddSwaggerGen(c =>

@@ -8,9 +8,9 @@ namespace ApiBoutique.Controllers;
 [Route("api/client")]
 public class ClientController : ControllerBase
 {
-    private readonly BoutiqueContext _context;
+    private readonly DataContext _context;
 
-    public ClientController(BoutiqueContext context)
+    public ClientController(DataContext context)
     {
         _context = context;
     }
@@ -85,7 +85,7 @@ public class ClientController : ControllerBase
 
         Client client = new(clientDTO);
 
-        _context.Entry(client).State = EntityState.Modified; // es aquí que se modifica , con el "Entry(client)"
+        _context.Entry(client).State = EntityState.Modified; // c'est ici qu'on modifie, avec "Entry(client)"
 
         try
         {

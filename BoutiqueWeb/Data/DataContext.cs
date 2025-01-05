@@ -1,6 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 
-public class BoutiqueContext : DbContext
+public class DataContext : DbContext
 {
     public DbSet<Client> Clients { get; set; } = null!;
     public DbSet<Produit> Produits { get; set; } = null!;
@@ -11,7 +11,7 @@ public class BoutiqueContext : DbContext
 
     public string DbPath { get; private set; }
 
-    public BoutiqueContext()
+    public DataContext()
     {
         // Path to SQLite database file
         DbPath = "BoutiqueWeb.db";

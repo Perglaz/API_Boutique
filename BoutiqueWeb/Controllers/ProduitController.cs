@@ -6,9 +6,9 @@ using Swashbuckle.AspNetCore.Annotations;
 [Route("api/produit")]
 public class ProduitController : ControllerBase
 {
-    private readonly BoutiqueContext _context;
+    private readonly DataContext _context;
 
-    public ProduitController(BoutiqueContext context)
+    public ProduitController(DataContext context)
     {
         _context = context;
     }
