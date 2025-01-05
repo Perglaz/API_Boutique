@@ -15,7 +15,7 @@ public class Commande
         Id = commandeDTO.Id;
         // client et produit sont initialisés dans le controller
         Quantite = commandeDTO.Quantite;
-        CultureInfo provider = CultureInfo.InvariantCulture; // à vérifier, inutile de base
-        Date = DateTime.ParseExact(commandeDTO.Date, "yyyy-mm-dd", provider); // à vérifier, inutile de base
+        CultureInfo provider = CultureInfo.InvariantCulture; //Pour avoir le bon format pour la date
+        Date = DateTime.ParseExact(commandeDTO.Date, "yyyy-mm-dd", provider); //Pour avoir le bon format pour la date
     }
 }

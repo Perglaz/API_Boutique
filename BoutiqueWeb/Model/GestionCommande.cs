@@ -2,7 +2,7 @@ using System.Globalization;
 
 public class GestionCommande
 {
-    public DateTime Date { get; set; } // date format dans le DTO : “YYYY - MM - DD”
+    public DateTime Date { get; set; } // date format : “YYYY - MM - DD”
     public int NombreCommandes { get; set; } // nombre de commande ce jour
     public int NombreClients { get; set; } // nombre de client ce jour
 
@@ -49,8 +49,8 @@ public class GestionCommande
 
     public GestionCommande(GestionCommandeDTO gestionCommandeDTO)
     {
-        CultureInfo provider = CultureInfo.InvariantCulture; // à vérifier, inutile de base
-        Date = DateTime.ParseExact(gestionCommandeDTO.Date, "yyyy-mm-dd", provider); // à vérifier, inutile de base
+        CultureInfo provider = CultureInfo.InvariantCulture; //Pour avoir le bon format pour la date
+        Date = DateTime.ParseExact(gestionCommandeDTO.Date, "yyyy-mm-dd", provider); //Pour avoir le bon format pour la date
         NombreCommandes = gestionCommandeDTO.Nombre_commandes;
         NombreClients = gestionCommandeDTO.Nombre_clients;
         TotalCommande = gestionCommandeDTO.Total_commande;

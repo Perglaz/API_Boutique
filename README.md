@@ -1,24 +1,38 @@
+## Projet Génie Logiciel 2024
 
-# BoutiqueWeb
-lien du site s'il ne s'ouvre pas automatiquement à l'excecution : 
-http://localhost:7044/swagger
-
-Présentation : 
+### Présentation du projet
 
 Ce projet sert à gérer le backend d'une boutique en ligne. 
-Les clients peuvent commander les produits en ligne 
+Les clients peuvent commander les produits en ligne.  
+  
+Voici la répartition des tâches : 
 
-Commandes à faire au début :
+| Tâches | Personne(s)   |
+|-------:|---------------|
+| Func_1 | Nerea         |
+| Func_2 | Lisa          |
+| Func_3 | Nerea et Lisa |
+| Func_4 | Lisa          |
+| Func_5 | Nerea         |
+| Func_6 | Lisa          |
+| Tech_1 | Nerea et Lisa |
+| Tech_2 | Lisa          |
+| Tech_3 | Nerea et Lisa |
+| Tech_4 | Nerea         |
+| Tech_5 | Nerea         |
+| Tech_6 | Nerea et Lisa |
+| Tech_7 | Nerea et Lisa |
 
-CSHARPIER extension à installer pour le format
+## Commandes à faire pour installer le projet 
+> git clone git@<depot>.git  
+> cd classroom-projet-bisrepetita-cornet-la_marre  
+> cd BoutiqueWeb  
+> dotnet build   
+> dotnet ef database update  
+> dotnet run  
 
-si ef pas installé : 
-    dotnet tool install --global dotnet-ef --version 8.0.0 
-dotnet add package Microsoft.EntityFrameworkCore.Design
-dotnet add package Microsoft.EntityFrameworkCore.Sqlite
-cd
-Pour la doc de l'api : 
-    dotnet add package Swashbuckle.AspNetCore.Annotations
+
+Diagramme UML : 
 
 Commandes pratiques : 
 
@@ -26,8 +40,4 @@ les migrations :
 dotnet ef migrations add <maMigration>
 dotnet ef database update
 
-gitignore : 
-dotnet new gitignore 
-
-UML : 
 

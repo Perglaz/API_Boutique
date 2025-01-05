@@ -8,9 +8,9 @@ namespace ApiBoutique.Controllers;
 [Route("api/gestion/client")]
 public class GestionClientController : ControllerBase
 {
-    private readonly BoutiqueContext _context;
+    private readonly DataContext _context;
 
-    public GestionClientController(BoutiqueContext context)
+    public GestionClientController(DataContext context)
     {
         _context = context;
     }

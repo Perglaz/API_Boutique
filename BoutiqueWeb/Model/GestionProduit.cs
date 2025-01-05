@@ -30,12 +30,12 @@ public class GestionProduit
         Clients = gestionProduitDTO.Clients;
         Commandes = gestionProduitDTO.Commandes;
         Quantite = gestionProduitDTO.Quantite;
-        CultureInfo provider = CultureInfo.InvariantCulture; // à vérifier, inutile de base
+        CultureInfo provider = CultureInfo.InvariantCulture; //Pour avoir le bon format pour la date
         Derniere_commande = DateTime.ParseExact(
             gestionProduitDTO.Derniere_commande,
             "yyyy-mm-dd",
             provider
-        ); // à vérifier, inutile de base
+        ); //Pour avoir le bon format pour la date
     }
 
     public int CompterQuantite(List<Commande> commandes)

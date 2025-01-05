@@ -2,7 +2,7 @@ public static class SeedData
 {
     public static void Init()
     {
-        using var context = new BoutiqueContext();
+        using var context = new DataContext();
         // Look for existing content
         if (context.Clients.Any())
         {

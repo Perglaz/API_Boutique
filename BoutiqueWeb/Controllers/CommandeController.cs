@@ -8,9 +8,9 @@ namespace ApiBoutique.Controllers;
 [Route("api/commande")]
 public class CommandeController : ControllerBase
 {
-    private readonly BoutiqueContext _context;
+    private readonly DataContext _context;
 
-    public CommandeController(BoutiqueContext context)
+    public CommandeController(DataContext context)
     {
         _context = context;
     }
