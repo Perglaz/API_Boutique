@@ -100,7 +100,7 @@ public class CommandeController : ControllerBase
         Summary = "Mise à jour d'une commande avec son id",
         Description = "Met à jour une commande spécifique visée par son identifiant"
     )]
-    [SwaggerResponse(StatusCodes.Status204NoContent, "Commande mis à jour")]
+    [SwaggerResponse(StatusCodes.Status204NoContent, "Commande mise à jour")]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de commande trouvée")]
     public async Task<ActionResult> PutCommande(
         [SwaggerParameter("L'identifiant unique de la commande", Required = true)] int id,
@@ -126,7 +126,8 @@ public class CommandeController : ControllerBase
         commande.Client = client;
         commande.Produit = produit;
 
-        _context.Entry(commande).State = EntityState.Modified; // es aquí que se modifica , con el "Entry(commande)"
+        _context.Entry(commande).State = EntityState.Modified; // c'est ici qu'on modifie, avec "Entry(commande)"
+
 
         try
         {

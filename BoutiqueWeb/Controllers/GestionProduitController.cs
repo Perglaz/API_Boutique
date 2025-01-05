@@ -51,7 +51,7 @@ public class GestionProduitController : ControllerBase
         [SwaggerParameter("L'identifiant unique du produit", Required = true)] int id
     )
     {
-        // Find a specific gestionproduit
+        // Find a specific produit
 
         var produit = await _context.Produits.SingleOrDefaultAsync(t => t.Id == id);
 
