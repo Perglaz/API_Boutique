@@ -2,7 +2,7 @@ using System.Globalization;
 
 public class GestionCommande
 {
-    public DateTime Date { get; set; } // date format dans le DTO : “YYYY - MM - DD”
+    public DateTime Date { get; set; } // date format : “YYYY - MM - DD”
     public int NombreCommandes { get; set; } // nombre de commande ce jour
     public int NombreClients { get; set; } // nombre de client ce jour
 
