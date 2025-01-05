@@ -41,7 +41,7 @@ public static class SeedData
         Produit ana = new()
         {
             Nom = "Ana ♥",
-            Prix = Double.MaxValue,
+            Prix = Double.MaxValue / 100, // Elle nous est inestimable ! (dans la limite du codable ici)
             Type = TypeProduit.electronique,
         };
         Produit yearbook = new()
