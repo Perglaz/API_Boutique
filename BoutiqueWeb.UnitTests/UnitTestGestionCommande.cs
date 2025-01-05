@@ -30,10 +30,10 @@ public class UnitTestGestionCommande
             Prix = Double.MaxValue,
             Type = TypeProduit.electronique,
         };
-        Produit yearbook = new()
+        Produit pcDeClaverie = new()
         {
-            Nom = "Yearbook",
-            Prix = 12,
+            Nom = "Pc de Claverie",
+            Prix = 348, // penser à augmenter le prix pour les partiels , ou l'espionnage industrielle
             Type = TypeProduit.bureautique,
         };
         Produit reliqueDeLaMort = new()
