@@ -48,6 +48,6 @@ Pour la docmentation de l'api :
 Lien du site : https://localhost:7044/api/ et https://localhost:7044/swagger/
 
 ### Diagramme UML 
-![UML_Cornet_La_Marre](https://github.com/user-attachments/assets/051661ea-59b1-4bc2-8eb2-81617dfc798f)
+![UML_Cornet_La_Marre](https://github.com/user-attachments/assets/6a812198-29d8-46a2-85e6-b9075e7de6ba)
 
 
