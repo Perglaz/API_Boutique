@@ -5,7 +5,24 @@ public class Commande
     public int Id { get; set; }
     public Client Client { get; set; } = null!; // initié dans le controller
     public Produit Produit { get; set; } = null!; // initié dans le controller
-    public int Quantite { get; set; }
+
+    private int quantite;
+    public int Quantite
+    {
+        get { return quantite; }
+        set
+        {
+            if (value <= 0)
+            {
+                throw new ArgumentOutOfRangeException(
+                    nameof(value),
+                    "La quantité ne doit pas être négative ou nulle."
+                );
+            }
+            quantite = value;
+        }
+    }
+
     public DateTime Date { get; set; } // date format dans le DTO : “YYYY - MM - DD”
 
     public Commande() { }
