@@ -331,9 +331,4 @@ public class UnitTest1
             "La quantité n'est pas la bonne"
         );
     }
-
-    [TestMethod]
-    public void TestCreerResumeCommandes
-        public static List<GestionCommande> CreerResumeCommandes(
-
 }
