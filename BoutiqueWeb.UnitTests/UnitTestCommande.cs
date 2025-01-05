@@ -5,7 +5,6 @@ using FluentAssertions;
 [TestClass]
 public class UnitTestCommande
 {
-    //quantite
     [TestMethod]
     [ExpectedException(typeof(ArgumentOutOfRangeException))]
     public void CommandeQuantiteInvalide1()
@@ -19,6 +18,6 @@ public class UnitTestCommande
     {
         Commande commande = new();
 
-        commande.Quantite = -1; // Quantité nulle, ce qui doit déclencher une exception
+        commande.Quantite = -1; // Quantité négative, ce qui doit déclencher une exception
     }
 }
