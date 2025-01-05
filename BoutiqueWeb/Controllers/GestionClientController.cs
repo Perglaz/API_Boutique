@@ -30,10 +30,12 @@ public class GestionClientController : ControllerBase
     public async Task<ActionResult<IEnumerable<GestionClientDTO>>> GetClients()
     {
         var commandes = _context.Commandes.Include(c => c.Client).Include(c => c.Produit).ToList();
-        var gestionClientsDto = _context
-            .Clients.Select(c => new GestionClientDTO(c, commandes))
+        var gestionClients = _context.Clients.Select(c => new GestionClient(c, commandes));
+
+        var gestionClientsDTO = gestionClients
+            .Select(c => new GestionClientDTO(c))
             .ToListAsync();
-        return await gestionClientsDto;
+        return await gestionClientsDTO;
     }
 
     // GET: /api/gestion/client/{id}
@@ -44,7 +46,7 @@ public class GestionClientController : ControllerBase
     )]
     [SwaggerResponse(StatusCodes.Status200OK, "Client trouvé", typeof(GestionClient))]
     [SwaggerResponse(StatusCodes.Status404NotFound, "Pas de client trouvé")]
-    public async Task<ActionResult<GestionClientDTO>> GetGestionClient(int id)
+    public async Task<ActionResult<GestionClientDTO>> GetClient(int id)
     {
         var client = await _context.Clients.SingleOrDefaultAsync(t => t.Id == id);
 
@@ -53,9 +55,7 @@ public class GestionClientController : ControllerBase
 
         var commandes = _context.Commandes.Include(c => c.Client).Include(c => c.Produit).ToList();
 
-        var gestionClientsDto = _context
-            .Clients.Select(c => new GestionClient(client, commandes))
-            .ToListAsync();
-        return new GestionClientDTO(client, commandes);
+        var gestionClient = new GestionClient(client, commandes); 
+        return new GestionClientDTO(gestionClient);
     }
 }
