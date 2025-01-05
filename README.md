@@ -23,21 +23,31 @@ Voici la répartition des tâches :
 | Tech_6 | Nerea et Lisa |
 | Tech_7 | Nerea et Lisa |
 
-## Commandes à faire pour installer le projet 
+### Commandes à faire pour installer le projet 
 > git clone git@<depot>.git  
 > cd classroom-projet-bisrepetita-cornet-la_marre  
 > cd BoutiqueWeb  
 > dotnet build   
 > dotnet ef database update  
-> dotnet run  
+> dotnet run
 
+### Commandes pratiques  
+Pour les migrations : 
+> dotnet ef migrations add <maMigration>
+> dotnet ef database update
 
-Diagramme UML : 
+Si ef n'est pas installé : 
+> dotnet tool install --global dotnet-ef --version 8.0.0
 
-Commandes pratiques : 
+> dotnet add package Microsoft.EntityFrameworkCore.Design  
+> dotnet add package Microsoft.EntityFrameworkCore.Sqlite
 
-les migrations : 
-dotnet ef migrations add <maMigration>
-dotnet ef database update
+Pour la docmentation de l'api : 
+> dotnet add package Swashbuckle.AspNetCore.Annotations
+
+Lien du site : https://localhost:7044/api/ et https://localhost:7044/swagger/
+
+### Diagramme UML 
+![UML_Cornet_La_Marre](https://github.com/user-attachments/assets/051661ea-59b1-4bc2-8eb2-81617dfc798f)
 
 
