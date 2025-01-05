@@ -20,7 +20,7 @@ public class GestionProduit
         Clients = commandesProduit.Select(c => c.Client.Id).Distinct().Count(); // Nombre unique de clients
         Commandes = commandesProduit.Count;
         Quantite = CompterQuantite(commandesProduit);
-        Derniere_commande = RechercheDerniereCommande(commandesProduit);
+        Derniere_commande = RechercherDerniereCommande(commandesProduit);
     }
 
     public GestionProduit(GestionProduitDTO gestionProduitDTO)
@@ -48,7 +48,7 @@ public class GestionProduit
         return quantite;
     }
 
-    public DateTime RechercheDerniereCommande(List<Commande> commandes)
+    public DateTime RechercherDerniereCommande(List<Commande> commandes)
     {
         if (commandes.Count == 0)
         {
@@ -58,7 +58,7 @@ public class GestionProduit
 
         foreach (Commande com in commandes)
         {
-            if (DateTime.Compare(derniere_commande, com.Date) > 0) // Si la date derniere_commande est ultérieure
+            if (DateTime.Compare(derniere_commande, com.Date) < 0) // Si la date derniere_commande est ultérieure
             {
                 derniere_commande = com.Date;
             }
