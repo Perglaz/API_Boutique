@@ -1,7 +1,10 @@
-Présentation : 
+## Projet Génie Logiciel 2024
+
+### Présentation du projet
 
 Ce projet sert à gérer le backend d'une boutique en ligne. 
-Les clients peuvent commander les produits en ligne 
+Les clients peuvent commander les produits en ligne.  
+  
 Voici la répartition des tâches : 
 
 | Tâches | Personne(s)   |
@@ -20,19 +23,13 @@ Voici la répartition des tâches :
 | Tech_6 | Nerea et Lisa |
 | Tech_7 | Nerea et Lisa |
 
-
-Commandes à faire au début :
-> git clone git@<depot>.git
-
-> cd classroom-projet-bisrepetita-cornet-la_marre
-
-> cd BoutiqueWeb
-
-> dotnet build
-
-> dotnet ef database update
-
-> dotnet run
+## Commandes à faire pour installer le projet 
+> git clone git@<depot>.git  
+> cd classroom-projet-bisrepetita-cornet-la_marre  
+> cd BoutiqueWeb  
+> dotnet build   
+> dotnet ef database update  
+> dotnet run  
 
 
 Diagramme UML : 
