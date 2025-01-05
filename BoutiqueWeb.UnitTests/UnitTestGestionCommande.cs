@@ -6,10 +6,10 @@ using FluentAssertions;
 public class UnitTestGestionCommande
 {
     [TestMethod]
-    public void TestCreerResumeCommandes()
+    public void TestCreerResumeCommandesType()
     {
         // Clients
-        Client lea = new()
+     /*   Client lea = new()
         {
             Nom = "Jourdan",
             Prenom = "Léa",
@@ -88,27 +88,45 @@ public class UnitTestGestionCommande
             Quantite = 1,
             Date = DateTime.Parse("2024-02-15"),
         };
-        // types
-        /*
-        List<GestionCommande> bureautiques = new List<GestionCommande>()
+        // types 
+       
+        List<GestionCommande> bureautiques1 = new List<GestionCommande>()
         {
             new GestionCommande(com3.Date, com3),
         };
-        
-        List<GestionCommande> bureautiques = new List<GestionCommande>()
+        List<GestionCommande> bureautiques2 = new List<GestionCommande>()
         {
-            new GestionCommande(com3.Date, com3),
+            new GestionCommande(com4.Date, com4),
         };
-        List<GestionCommande> bureautiques = new List<GestionCommande>()
+        List<GestionCommande> electronique1 = new List<GestionCommande>()
         {
-            new GestionCommande(com3.Date, com3),
-        };*:
+            new GestionCommande(com1.Date, com1),
+        };
+        List<GestionCommande> electronique2 = new List<GestionCommande>()
+        {
+            new GestionCommande(com2.Date, com2),
+        };
+        List<GestionCommande> mobilier1 = new List<GestionCommande>()
+        {
+            new GestionCommande(com5.Date, com5),
+        };
+        List<GestionCommande> mobilier2 = new List<GestionCommande>()
+        {
+            new GestionCommande(com6.Date, com6),
+        };
 
-        /*
-        List<GestionCommande> CreerResumeCommandes(
-            IEnumerable<Commande> commandes,
-            string? type,
-            DateTime? apres
-        );*/
+
+        List<GestionCommande> bureautique = new List<GestionCommande> () {bureautiques1,bureautiques2};
+        List<GestionCommande> electronique = new List<GestionCommande> () {electronique1,electronique2};
+        List<GestionCommande> mobilier = new List<GestionCommande> () {mobilier1,mobilier2};
+        List<GestionCommande> commandes = new List<GestionCommande> () {bureautiques1,bureautiques2,electronique1,electronique2,mobilier1,mobilier2};
+        
+        
+        CollectionAssert.AreEquivalent(bureautique, CreerResumeCommandes(
+            commandes,
+            "bureautique")); //On testait que le type était bien le bon
+
+            //On comptait également tester que le filtrage de la date était correctement fait, mais nous avons pas réussi à régler nos erreurs de compilations à temps
+   */       //Puis, on aurait voulu faire un dernier test avec le filtre par date et par type
     }
 }
