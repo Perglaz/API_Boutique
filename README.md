@@ -24,7 +24,7 @@ Voici la répartition des tâches :
 | Tech_7 | Nerea et Lisa |
 
 ### Commandes à faire pour installer le projet 
-> git clone git@<depot>.git  
+> git clone git@github.com:ensc-glog/classroom-projet-bisrepetita-cornet-la_marre.git ou git clone https://github.com/ensc-glog/classroom-projet-bisrepetita-cornet-la_marre.git  
 > cd classroom-projet-bisrepetita-cornet-la_marre  
 > cd BoutiqueWeb  
 > dotnet build   
