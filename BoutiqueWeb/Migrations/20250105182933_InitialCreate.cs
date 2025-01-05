@@ -27,6 +27,36 @@ namespace BoutiqueWeb.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "GestionClients",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Nom = table.Column<string>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_GestionClients", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "GestionProduits",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Nom = table.Column<string>(type: "TEXT", nullable: false),
+                    Clients = table.Column<int>(type: "INTEGER", nullable: false),
+                    Commandes = table.Column<int>(type: "INTEGER", nullable: false),
+                    Quantite = table.Column<int>(type: "INTEGER", nullable: false),
+                    Derniere_commande = table.Column<DateTime>(type: "TEXT", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_GestionProduits", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Produits",
                 columns: table => new
                 {
@@ -39,6 +69,26 @@ namespace BoutiqueWeb.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Produits", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
+                name: "ProduitInfo",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "INTEGER", nullable: false)
+                        .Annotation("Sqlite:Autoincrement", true),
+                    Nom = table.Column<string>(type: "TEXT", nullable: false),
+                    Total = table.Column<double>(type: "REAL", nullable: false),
+                    GestionClientId = table.Column<int>(type: "INTEGER", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_ProduitInfo", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_ProduitInfo_GestionClients_GestionClientId",
+                        column: x => x.GestionClientId,
+                        principalTable: "GestionClients",
+                        principalColumn: "Id");
                 });
 
             migrationBuilder.CreateTable(
@@ -78,6 +128,11 @@ namespace BoutiqueWeb.Migrations
                 name: "IX_Commandes_ProduitId",
                 table: "Commandes",
                 column: "ProduitId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_ProduitInfo_GestionClientId",
+                table: "ProduitInfo",
+                column: "GestionClientId");
         }
 
         /// <inheritdoc />
@@ -87,10 +142,19 @@ namespace BoutiqueWeb.Migrations
                 name: "Commandes");
 
             migrationBuilder.DropTable(
+                name: "GestionProduits");
+
+            migrationBuilder.DropTable(
+                name: "ProduitInfo");
+
+            migrationBuilder.DropTable(
                 name: "Clients");
 
             migrationBuilder.DropTable(
                 name: "Produits");
+
+            migrationBuilder.DropTable(
+                name: "GestionClients");
         }
     }
 }

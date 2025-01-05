@@ -484,3 +484,4 @@ $RECYCLE.BIN/
 *.swp
 BoutiqueWeb/obj/BoutiqueWeb.csproj.nuget.dgspec.json
 BoutiqueWeb/BoutiqueWeb.db
+.config/dotnet-tools.json
