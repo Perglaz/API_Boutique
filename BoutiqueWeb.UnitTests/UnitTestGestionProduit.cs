@@ -2,24 +2,13 @@ namespace BoutiqueWeb.UnitTests;
 
 using FluentAssertions;
 
-// Ecrire "dotnet test" dans ce dossier
 [TestClass]
-public class UnitTest1
+public class UnitTestGestionProduit
 {
     /*
-        public int CompterQuantite(List<Commande> commandes)
-    public DateTime RechercherDerniereCommande(List<Commande> commandes)
 
-        public static List<GestionCommande> CreerResumeCommandes(
-        IEnumerable<Commande> commandes,
-        string? type,
-        DateTime? apres
-    )
 Écrivez une dizaine de test sur du métier c'est à dire sur des méthodes qui font quelque chose
 (un peu comme getPrix, et donc pas les get et set et les constructeurs).
-    
-    faire des tests de null ?
-    
 
     */
 
@@ -331,4 +320,7 @@ public class UnitTest1
             "La quantité n'est pas la bonne"
         );
     }
+
+    // tester "calcul prix"
+    // attention aux quantités nuls, gerer le set ?
 }
