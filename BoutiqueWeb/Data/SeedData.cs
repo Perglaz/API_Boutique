@@ -126,7 +126,7 @@ public static class SeedData
             {
                 Client = charline,
                 Produit = ibm,
-                Quantite = 0,
+                Quantite = 4,
                 Date = DateTime.Parse("2024-02-15"),
             },
             new Commande
